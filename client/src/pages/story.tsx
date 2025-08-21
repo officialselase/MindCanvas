@@ -114,7 +114,7 @@ export default function Story({ params }: StoryPageProps) {
           
           {/* Interactive Elements Overlay */}
           <div className="absolute inset-0">
-            {story.interactiveElements?.map((element) => (
+            {story.interactiveElements && Array.isArray(story.interactiveElements) && story.interactiveElements.map((element: any) => (
               <InteractiveElement
                 key={element.id}
                 element={element}

@@ -53,6 +53,12 @@
   --mint-green-light: hsl(159 64% 60%);
   --cream: hsl(40 20% 98%);
   --charcoal: hsl(216 13% 25%);
+  
+  /* VR and device-specific variables */
+  --vr-depth: 50px;
+  --touch-target-min: 44px;
+  --hover-scale: 1.05;
+  --press-scale: 0.95;
 }
 
 .dark {
@@ -119,6 +125,97 @@
   
   .animate-pulse-slow {
     animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* VR and 3D Effects */
+  .vr-depth {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  
+  .vr-element {
+    transform: translateZ(var(--vr-depth));
+    backface-visibility: hidden;
+  }
+  
+  .vr-parallax {
+    transform: translateZ(calc(var(--vr-depth) * 0.5));
+  }
+
+  /* Touch-friendly interactive elements */
+  .touch-target {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+    touch-action: manipulation;
+  }
+  
+  .interactive-element {
+    transform-origin: center;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .interactive-element:hover {
+    transform: scale(var(--hover-scale));
+  }
+  
+  .interactive-element:active {
+    transform: scale(var(--press-scale));
+  }
+
+  /* Responsive text scaling */
+  .text-responsive-xs { font-size: clamp(0.75rem, 2vw, 0.875rem); }
+  .text-responsive-sm { font-size: clamp(0.875rem, 2.5vw, 1rem); }
+  .text-responsive-base { font-size: clamp(1rem, 3vw, 1.125rem); }
+  .text-responsive-lg { font-size: clamp(1.125rem, 3.5vw, 1.25rem); }
+  .text-responsive-xl { font-size: clamp(1.25rem, 4vw, 1.5rem); }
+  .text-responsive-2xl { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .text-responsive-3xl { font-size: clamp(2rem, 6vw, 2.5rem); }
+  .text-responsive-4xl { font-size: clamp(2.5rem, 7vw, 3rem); }
+  .text-responsive-5xl { font-size: clamp(3rem, 8vw, 4rem); }
+  .text-responsive-6xl { font-size: clamp(4rem, 10vw, 5rem); }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .magic-gradient {
+      background: #000;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bounce-gentle,
+    .animate-float,
+    .animate-shimmer,
+    .animate-pulse-slow {
+      animation: none;
+    }
+    
+    .interactive-element {
+      transition: none;
+    }
+    
+    .interactive-element:hover {
+      transform: none;
+      outline: 3px solid var(--magic-purple);
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .magic-gradient {
+      background: #666 !important;
+      color: #000 !important;
+    }
+    
+    .animate-bounce-gentle,
+    .animate-float,
+    .animate-shimmer,
+    .animate-pulse-slow {
+      animation: none !important;
+    }
   }
 }
 

@@ -4,6 +4,27 @@ export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
+    screens: {
+      'xs': '375px',
+      'sm': '640px',
+      'md': '768px',
+      'lg': '1024px',
+      'xl': '1280px',
+      '2xl': '1536px',
+      '3xl': '1920px',
+      '4xl': '2560px',
+      // VR and specialized screens
+      'vr': '1920px',
+      'watch': '160px',
+      'tablet-portrait': { 'raw': '(min-width: 768px) and (orientation: portrait)' },
+      'tablet-landscape': { 'raw': '(min-width: 1024px) and (orientation: landscape)' },
+      'touch': { 'raw': '(pointer: coarse)' },
+      'no-touch': { 'raw': '(pointer: fine)' },
+      'hover-capable': { 'raw': '(hover: hover)' },
+      'high-contrast': { 'raw': '(prefers-contrast: high)' },
+      'reduced-motion': { 'raw': '(prefers-reduced-motion: reduce)' },
+      'print': { 'raw': 'print' },
+    },
     extend: {
       borderRadius: {
         lg: "var(--radius)",

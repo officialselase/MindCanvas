@@ -47,6 +47,10 @@ export class MemStorage implements IStorage {
     const story: Story = {
       ...insertStory,
       id,
+      status: insertStory.status || "processing",
+      characterImageUrl: insertStory.characterImageUrl || null,
+      backgroundImageUrl: insertStory.backgroundImageUrl || null,
+      interactiveElements: insertStory.interactiveElements || [],
       createdAt: new Date(),
     };
     this.stories.set(id, story);

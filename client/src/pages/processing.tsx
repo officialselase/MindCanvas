@@ -45,10 +45,12 @@ export default function Processing({ params }: ProcessingPageProps) {
 
   // Redirect when story is complete
   useEffect(() => {
-    if (story?.status === 'completed') {
-      setLocation(`/story/${params.jobId}`);
-    } else if (story?.status === 'failed') {
-      setLocation('/upload');
+    if (story && 'status' in story) {
+      if (story.status === 'completed') {
+        setLocation(`/story/${params.jobId}`);
+      } else if (story.status === 'failed') {
+        setLocation('/upload');
+      }
     }
   }, [story, params.jobId, setLocation]);
 

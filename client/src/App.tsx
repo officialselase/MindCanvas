@@ -10,13 +10,27 @@ import Processing from "@/pages/processing";
 import Story from "@/pages/story";
 import Navigation from "@/components/navigation";
 import MagicBackground from "@/components/magic-background";
+import { useDeviceDetection } from "@/hooks/use-device-detection";
+import { cn } from "@/lib/utils";
 
 function Router() {
+  const device = useDeviceDetection();
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cream via-purple-50 to-blue-50 relative overflow-hidden">
+    <div className={cn(
+      'min-h-screen bg-gradient-to-br from-cream via-purple-50 to-blue-50 relative',
+      device.isVR ? 'vr-depth perspective-1000' : 'overflow-hidden',
+      device.reducedMotion && 'motion-reduce:transition-none'
+    )}>
       <MagicBackground />
       <Navigation />
-      <main className="relative z-10 px-4 md:px-6 pb-8">
+      <main className={cn(
+        'relative z-10 pb-8',
+        device.isWatch ? 'px-1' : 
+        device.isMobile ? 'px-3' : 
+        'px-4 md:px-6',
+        device.isVR && 'vr-element'
+      )}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/upload" component={Upload} />

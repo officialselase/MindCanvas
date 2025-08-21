@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
 import path from "path";
@@ -12,7 +12,7 @@ const upload = multer({
   limits: {
     fileSize: 10 * 1024 * 1024, // 10MB limit
   },
-  fileFilter: (req, file, cb) => {
+  fileFilter: (req: any, file: any, cb: any) => {
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     if (allowedTypes.includes(file.mimetype)) {
       cb(null, true);
@@ -25,7 +25,7 @@ const upload = multer({
 export async function registerRoutes(app: Express): Promise<Server> {
   
   // Upload drawing and create story
-  app.post("/api/stories", upload.single('drawing'), async (req, res) => {
+  app.post("/api/stories", upload.single('drawing'), async (req: Request & { file?: any }, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No file uploaded" });
