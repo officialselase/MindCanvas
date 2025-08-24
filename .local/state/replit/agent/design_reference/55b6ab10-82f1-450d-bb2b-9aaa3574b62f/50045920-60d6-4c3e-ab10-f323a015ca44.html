@@ -1,0 +1,587 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imagination Engine - Turn Drawings into Stories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'magic-purple': '#7C3AED',
+                        'magic-purple-light': '#A78BFA',
+                        'magic-purple-dark': '#5B21B6',
+                        'sunrise-orange': '#F59E0B',
+                        'sunrise-orange-light': '#FCD34D',
+                        'mint-green': '#10B981',
+                        'mint-green-light': '#6EE7B7',
+                        'cream': '#FEFDFB',
+                        'charcoal': '#374151'
+                    },
+                    fontFamily: {
+                        'rounded': ['ui-rounded', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'bounce-gentle': 'bounce-gentle 2s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'bounce-gentle': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'shimmer': {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-cream via-purple-50 to-blue-50 min-h-screen font-sans">
+    
+    <!-- @COMPONENT: AppContainer [Main application wrapper with routing] -->
+    <div id="app-container" class="min-h-screen relative overflow-hidden">
+        
+        <!-- Magical Background Elements -->
+        <div class="fixed inset-0 pointer-events-none z-0">
+            <div class="absolute top-10 left-10 w-4 h-4 bg-sunrise-orange rounded-full animate-bounce-gentle opacity-60"></div>
+            <div class="absolute top-32 right-20 w-3 h-3 bg-mint-green rounded-full animate-float opacity-50"></div>
+            <div class="absolute bottom-40 left-1/4 w-5 h-5 bg-magic-purple-light rounded-full animate-pulse-slow opacity-40"></div>
+            <div class="absolute bottom-20 right-1/3 w-2 h-2 bg-sunrise-orange-light rounded-full animate-bounce-gentle opacity-70"></div>
+        </div>
+
+        <!-- @COMPONENT: Navigation [Top navigation bar] -->
+        <nav class="relative z-10 p-4 md:p-6">
+            <div class="flex items-center justify-between max-w-6xl mx-auto">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-magic-purple to-sunrise-orange rounded-full flex items-center justify-center text-white text-xl font-bold animate-pulse-slow">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-magic-purple-dark font-rounded">
+                        The Imagination Engine
+                    </h1>
+                </div>
+                <button data-event="click:showHelp" class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-magic-purple hover:bg-magic-purple hover:text-white transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-question text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- @COMPONENT: MainContent [Router-based content area] -->
+        <main class="relative z-10 px-4 md:px-6 pb-8">
+            
+            <!-- @STATE: currentView:string = 'upload' -->
+            <!-- @COMPONENT: UploadView [File upload interface] -->
+            <div id="upload-view" class="max-w-4xl mx-auto">
+                
+                <!-- Hero Section -->
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-charcoal mb-4 font-rounded">
+                        Turn Your Drawing Into a 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-magic-purple to-sunrise-orange">
+                            Magical Story
+                        </span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                        Upload your amazing artwork and watch it come to life with characters, animations, and an enchanting story just for you!
+                    </p>
+                </div>
+
+                <!-- Upload Area -->
+                <!-- @COMPONENT: FileUpload [Drag and drop file upload] -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-8 border-4 border-dashed border-magic-purple-light hover:border-magic-purple transition-all duration-300 transform hover:scale-[1.02]">
+                    <div class="text-center">
+                        <div class="mb-6">
+                            <!-- A colorful child's drawing with crayons and paper scattered around -->
+                            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Children's colorful drawing with crayons" class="w-32 h-24 md:w-48 md:h-36 object-cover rounded-2xl mx-auto shadow-lg" />
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gradient-to-r from-magic-purple to-sunrise-orange rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce-gentle">
+                                <i class="fas fa-cloud-upload-alt text-3xl md:text-4xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-charcoal mb-3 font-rounded">
+                                Upload Your Masterpiece
+                            </h3>
+                            <p class="text-gray-600 text-lg mb-6">
+                                Drag and drop your drawing here, or click to browse
+                            </p>
+                        </div>
+
+                        <!-- @FUNCTIONALITY: Implement drag-and-drop file upload with preview -->
+                        <div class="relative">
+                            <input type="file" id="drawing-upload" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" data-implementation="Handle file upload and preview" />
+                            <button class="w-full bg-gradient-to-r from-magic-purple to-magic-purple-dark text-white font-bold py-4 px-8 rounded-2xl text-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-3">
+                                <i class="fas fa-image"></i>
+                                <span>Choose Your Drawing</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-6 text-sm text-gray-500">
+                            Supported formats: JPG, PNG, GIF • Max size: 10MB
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Gallery -->
+                <!-- @COMPONENT: SampleGallery [Example drawings for inspiration] -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+                    <h3 class="text-2xl md:text-3xl font-bold text-charcoal mb-6 text-center font-rounded">
+                        Need Inspiration? Check These Out!
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                        <!-- Example drawing 1: Child's drawing of a house with sun and flowers -->
+                        <div class="group cursor-pointer transform hover:scale-105 transition-all duration-300" data-event="click:useSample" data-sample="house">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Child's drawing of house with sun" class="w-full h-32 md:h-40 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300" />
+                            <p class="text-center mt-3 text-sm font-medium text-gray-600">Magic House</p>
+                        </div>
+                        
+                        <!-- Example drawing 2: Child's drawing of animals in nature -->
+                        <div class="group cursor-pointer transform hover:scale-105 transition-all duration-300" data-event="click:useSample" data-sample="animals">
+                            <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Child's colorful animal drawings" class="w-full h-32 md:h-40 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300" />
+                            <p class="text-center mt-3 text-sm font-medium text-gray-600">Animal Friends</p>
+                        </div>
+                        
+                        <!-- Example drawing 3: Child's drawing with rainbow and clouds -->
+                        <div class="group cursor-pointer transform hover:scale-105 transition-all duration-300" data-event="click:useSample" data-sample="rainbow">
+                            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Child's drawing with rainbow and clouds" class="w-full h-32 md:h-40 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300" />
+                            <p class="text-center mt-3 text-sm font-medium text-gray-600">Rainbow World</p>
+                        </div>
+                        
+                        <!-- Example drawing 4: Child's drawing of space and rockets -->
+                        <div class="group cursor-pointer transform hover:scale-105 transition-all duration-300" data-event="click:useSample" data-sample="space">
+                            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" alt="Child's space-themed drawing with rockets" class="w-full h-32 md:h-40 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300" />
+                            <p class="text-center mt-3 text-sm font-medium text-gray-600">Space Adventure</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: UploadView -->
+
+            <!-- @COMPONENT: PreviewView [Drawing preview and confirmation] -->
+            <div id="preview-view" class="max-w-4xl mx-auto hidden" data-mock="true">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold text-charcoal mb-4 font-rounded">
+                            Your Amazing Drawing!
+                        </h2>
+                        <p class="text-lg text-gray-600">
+                            Take a look at your masterpiece. Ready to create a magical story?
+                        </p>
+                    </div>
+
+                    <!-- Drawing Preview -->
+                    <div class="relative mb-8">
+                        <!-- Mock uploaded drawing preview -->
+                        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Uploaded drawing preview" class="w-full max-w-2xl mx-auto rounded-2xl shadow-lg" data-bind="uploadedImage.url" data-mock-image="true" />
+                        
+                        <!-- Magic overlay effect -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-magic-purple/10 to-sunrise-orange/10 rounded-2xl pointer-events-none"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <button data-event="click:goBack" class="w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-charcoal font-bold py-4 px-8 rounded-2xl text-lg transition-all duration-300 flex items-center justify-center space-x-2">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Choose Different Drawing</span>
+                        </button>
+                        
+                        <button data-event="click:generateStory" class="w-full sm:w-auto bg-gradient-to-r from-magic-purple to-sunrise-orange text-white font-bold py-4 px-8 rounded-2xl text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <span>Create My Story!</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: PreviewView -->
+
+            <!-- @COMPONENT: LoadingView [Story generation progress] -->
+            <div id="loading-view" class="max-w-4xl mx-auto hidden" data-mock="true">
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center">
+                    
+                    <!-- Loading Animation -->
+                    <div class="mb-8">
+                        <div class="relative w-32 h-32 mx-auto mb-6">
+                            <!-- Animated magic wand -->
+                            <div class="absolute inset-0 animate-spin">
+                                <div class="w-32 h-32 border-4 border-magic-purple-light border-t-magic-purple rounded-full"></div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="fas fa-wand-magic-sparkles text-3xl text-magic-purple animate-bounce-gentle"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Magical sparkles animation -->
+                        <div class="flex justify-center space-x-2 mb-6">
+                            <div class="w-3 h-3 bg-sunrise-orange rounded-full animate-bounce" style="animation-delay: 0s;"></div>
+                            <div class="w-3 h-3 bg-magic-purple rounded-full animate-bounce" style="animation-delay: 0.1s;"></div>
+                            <div class="w-3 h-3 bg-mint-green rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                            <div class="w-3 h-3 bg-sunrise-orange-light rounded-full animate-bounce" style="animation-delay: 0.3s;"></div>
+                            <div class="w-3 h-3 bg-magic-purple-light rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Messages -->
+                    <div class="mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold text-charcoal mb-4 font-rounded">
+                            Creating Your Magical Story...
+                        </h2>
+                        
+                        <!-- @STATE: loadingStep:string = 'analyzing' -->
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-magic-purple/10 to-sunrise-orange/10 rounded-2xl p-4" data-bind="loadingMessages[currentStep]" data-mock="true">
+                                <p class="text-lg text-charcoal font-medium flex items-center justify-center space-x-2">
+                                    <i class="fas fa-search text-magic-purple"></i>
+                                    <span>Looking at your amazing drawing...</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="flex justify-center space-x-4 md:space-x-8 mb-8">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-magic-purple rounded-full flex items-center justify-center text-white mb-2">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">Analyzing</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-magic-purple-light rounded-full flex items-center justify-center text-white mb-2 animate-pulse">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="text-sm text-charcoal font-medium">Creating</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 mb-2">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-400 font-medium">Finishing</span>
+                        </div>
+                    </div>
+
+                    <!-- Fun Facts -->
+                    <div class="bg-gradient-to-r from-mint-green/10 to-sunrise-orange/10 rounded-2xl p-6">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 font-rounded">
+                            Did You Know? ✨
+                        </h3>
+                        <p class="text-gray-600" data-bind="randomFact" data-mock="true">
+                            Every drawing tells a unique story! Our AI looks at colors, shapes, and characters to create something special just for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: LoadingView -->
+
+            <!-- @COMPONENT: StoryView [Interactive story viewer] -->
+            <div id="story-view" class="max-w-6xl mx-auto hidden" data-mock="true">
+                
+                <!-- Story Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-charcoal mb-4 font-rounded" data-bind="storyTitle" data-mock="true">
+                        The Adventures of Luna the Brave
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Click on characters and objects to make them come alive!
+                    </p>
+                </div>
+
+                <!-- Interactive Story Canvas -->
+                <!-- @COMPONENT: StoryCanvas [Main interactive story area] -->
+                <div class="relative bg-white rounded-3xl shadow-xl overflow-hidden mb-8">
+                    <!-- Story Background -->
+                    <!-- A magical fairy tale landscape with castles and rolling hills -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=800" alt="Magical storybook landscape background" class="w-full h-64 md:h-96 object-cover" data-bind="storyBackground" data-mock-image="true" />
+                    
+                    <!-- Interactive Elements Overlay -->
+                    <div class="absolute inset-0">
+                        <!-- @MAP: interactiveElements.map(element => ( -->
+                        
+                        <!-- Main Character -->
+                        <div class="absolute cursor-pointer transform hover:scale-110 transition-all duration-300" 
+                             style="left: 40%; top: 60%;" 
+                             data-event="click:playCharacterAnimation" 
+                             data-element-id="main-character"
+                             data-implementation="Position based on API x_ratio and y_ratio">
+                            
+                            <div class="relative w-16 h-16 md:w-24 md:h-24">
+                                <!-- Character extracted from drawing -->
+                                <div class="w-full h-full bg-gradient-to-r from-magic-purple to-sunrise-orange rounded-full flex items-center justify-center text-white text-xl md:text-3xl animate-bounce-gentle shadow-lg">
+                                    <i class="fas fa-dragon"></i>
+                                </div>
+                                <!-- Interaction indicator -->
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-mint-green rounded-full flex items-center justify-center animate-pulse">
+                                    <i class="fas fa-hand-pointer text-white text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Sun -->
+                        <div class="absolute cursor-pointer transform hover:scale-110 transition-all duration-300" 
+                             style="right: 15%; top: 15%;" 
+                             data-event="click:playElementAnimation" 
+                             data-element-id="sun"
+                             data-sound="twinkle.mp3">
+                            
+                            <div class="relative w-12 h-12 md:w-16 md:h-16">
+                                <div class="w-full h-full bg-sunrise-orange rounded-full flex items-center justify-center text-white text-lg md:text-2xl animate-pulse-slow shadow-lg">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-4 h-4 bg-mint-green rounded-full flex items-center justify-center animate-pulse">
+                                    <i class="fas fa-hand-pointer text-white text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Tree -->
+                        <div class="absolute cursor-pointer transform hover:scale-110 transition-all duration-300" 
+                             style="left: 20%; top: 45%;" 
+                             data-event="click:playElementAnimation" 
+                             data-element-id="tree"
+                             data-sound="nature.mp3">
+                            
+                            <div class="relative w-10 h-14 md:w-14 md:h-20">
+                                <div class="w-full h-full bg-mint-green rounded-t-full flex items-center justify-center text-white text-lg md:text-xl animate-float shadow-lg">
+                                    <i class="fas fa-tree"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-4 h-4 bg-magic-purple rounded-full flex items-center justify-center animate-pulse">
+                                    <i class="fas fa-hand-pointer text-white text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <!-- Sound Effects Indicator -->
+                    <div class="absolute top-4 right-4">
+                        <button data-event="click:toggleSound" class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-magic-purple hover:bg-white transition-all duration-300 shadow-lg">
+                            <i class="fas fa-volume-up" data-bind="soundIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StoryCanvas -->
+
+                <!-- Story Text -->
+                <!-- @COMPONENT: StoryText [Scrollable story content] -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-8">
+                    <div class="max-w-3xl mx-auto">
+                        <h3 class="text-2xl md:text-3xl font-bold text-charcoal mb-6 text-center font-rounded">
+                            Your Magical Story
+                        </h3>
+                        
+                        <!-- @MAP: storyText.map((paragraph, index) => ( -->
+                        <div class="space-y-6 text-lg leading-relaxed text-gray-700" data-bind="storyParagraphs" data-mock="true">
+                            <p class="bg-gradient-to-r from-magic-purple/5 to-sunrise-orange/5 p-6 rounded-2xl">
+                                Once upon a time, there was a brave dragon named Luna who lived in a magical kingdom filled with wonder and excitement. Luna loved to explore the colorful meadows and make friends with all the creatures of the forest.
+                            </p>
+                            
+                            <p class="bg-gradient-to-r from-mint-green/5 to-magic-purple/5 p-6 rounded-2xl">
+                                One sunny morning, Luna discovered that the magical sun in the sky had lost its sparkle! The wise old tree whispered to Luna about a special quest that could bring back the sun's golden glow and save the kingdom.
+                            </p>
+                            
+                            <p class="bg-gradient-to-r from-sunrise-orange/5 to-mint-green/5 p-6 rounded-2xl">
+                                With courage in her heart and magic in her wings, Luna set off on the greatest adventure of her life. Click on Luna and her friends above to see what magical powers they have!
+                            </p>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StoryText -->
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button data-event="click:saveStory" class="w-full sm:w-auto bg-gradient-to-r from-mint-green to-mint-green-light text-white font-bold py-4 px-8 rounded-2xl text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-download"></i>
+                        <span>Save My Story</span>
+                    </button>
+                    
+                    <button data-event="click:shareStory" class="w-full sm:w-auto bg-gradient-to-r from-sunrise-orange to-sunrise-orange-light text-white font-bold py-4 px-8 rounded-2xl text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-share"></i>
+                        <span>Share Story</span>
+                    </button>
+                    
+                    <button data-event="click:createNew" class="w-full sm:w-auto bg-gradient-to-r from-magic-purple to-magic-purple-dark text-white font-bold py-4 px-8 rounded-2xl text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <i class="fas fa-plus"></i>
+                        <span>Create Another Story</span>
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: StoryView -->
+
+        </main>
+        
+        <!-- @COMPONENT: FloatingHelp [Contextual help overlay] -->
+        <div id="help-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 transform scale-95 transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-magic-purple to-sunrise-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-question text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-charcoal font-rounded">How It Works</h3>
+                </div>
+                
+                <div class="space-y-4 text-left">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-magic-purple rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">1</div>
+                        <p class="text-gray-700">Upload your amazing drawing or choose from our examples</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-sunrise-orange rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">2</div>
+                        <p class="text-gray-700">Our magic AI creates a personalized story from your art</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-mint-green rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">3</div>
+                        <p class="text-gray-700">Click on characters and objects to bring them to life!</p>
+                    </div>
+                </div>
+                
+                <button data-event="click:closeHelp" class="w-full bg-gradient-to-r from-magic-purple to-sunrise-orange text-white font-bold py-3 px-6 rounded-2xl mt-6 hover:shadow-lg transition-all duration-300">
+                    Got It!
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FloatingHelp -->
+
+    </div>
+    <!-- @END_COMPONENT: AppContainer -->
+
+    <!-- @FUNCTIONALITY: React Router Setup and State Management -->
+    <script>
+        // TODO: Implement React Router for navigation between views
+        // TODO: Implement file upload handling with drag-and-drop
+        // TODO: Implement API calls for story generation
+        // TODO: Implement interactive animations for story elements
+        // TODO: Implement sound effects management
+        // TODO: Implement local storage for saving stories
+
+        (() => {
+            // View management
+            const views = ['upload-view', 'preview-view', 'loading-view', 'story-view'];
+            let currentView = 'upload-view';
+
+            // Show specific view
+            function showView(viewName) {
+                views.forEach(view => {
+                    const element = document.getElementById(view);
+                    if (element) {
+                        element.classList.add('hidden');
+                    }
+                });
+                
+                const targetView = document.getElementById(viewName);
+                if (targetView) {
+                    targetView.classList.remove('hidden');
+                    currentView = viewName;
+                }
+            }
+
+            // File upload simulation
+            const fileInput = document.getElementById('drawing-upload');
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        // Simulate file processing
+                        setTimeout(() => {
+                            showView('preview-view');
+                        }, 500);
+                    }
+                });
+            }
+
+            // Sample gallery clicks
+            document.querySelectorAll('[data-event*="useSample"]').forEach(element => {
+                element.addEventListener('click', () => {
+                    showView('preview-view');
+                });
+            });
+
+            // Navigation buttons
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-event]');
+                if (!target) return;
+
+                const event = target.getAttribute('data-event');
+                
+                switch(event) {
+                    case 'click:goBack':
+                        showView('upload-view');
+                        break;
+                    case 'click:generateStory':
+                        showView('loading-view');
+                        // Simulate story generation
+                        setTimeout(() => {
+                            showView('story-view');
+                        }, 4000);
+                        break;
+                    case 'click:createNew':
+                        showView('upload-view');
+                        break;
+                    case 'click:showHelp':
+                        document.getElementById('help-overlay').classList.remove('hidden');
+                        break;
+                    case 'click:closeHelp':
+                        document.getElementById('help-overlay').classList.add('hidden');
+                        break;
+                    case 'click:playCharacterAnimation':
+                    case 'click:playElementAnimation':
+                        // Simulate interactive element animation
+                        target.style.transform = 'scale(1.2) rotate(10deg)';
+                        setTimeout(() => {
+                            target.style.transform = '';
+                        }, 300);
+                        break;
+                }
+            });
+
+            // Interactive story elements
+            document.querySelectorAll('[data-element-id]').forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    element.style.filter = 'brightness(1.2) saturate(1.3)';
+                });
+                
+                element.addEventListener('mouseleave', () => {
+                    element.style.filter = '';
+                });
+            });
+
+            // Loading simulation with progress messages
+            const loadingMessages = [
+                { icon: 'fas fa-search', text: 'Looking at your amazing drawing...' },
+                { icon: 'fas fa-brain', text: 'Understanding your characters...' },
+                { icon: 'fas fa-wand-magic-sparkles', text: 'Creating magical story elements...' },
+                { icon: 'fas fa-book', text: 'Writing your personalized story...' }
+            ];
+
+            let messageIndex = 0;
+            setInterval(() => {
+                if (currentView === 'loading-view') {
+                    const messageElement = document.querySelector('[data-bind="loadingMessages[currentStep]"] span');
+                    const iconElement = document.querySelector('[data-bind="loadingMessages[currentStep]"] i');
+                    
+                    if (messageElement && iconElement && messageIndex < loadingMessages.length) {
+                        const message = loadingMessages[messageIndex];
+                        messageElement.textContent = message.text;
+                        iconElement.className = message.icon + ' text-magic-purple';
+                        messageIndex = (messageIndex + 1) % loadingMessages.length;
+                    }
+                }
+            }, 1000);
+
+        })();
+    </script>
+
+</body>
+</html>
